@@ -69,7 +69,8 @@ test("a card shows its options while it's open, and what became of it after", ()
   assert.match(said({ ...base, state: "decided", answer: "归档" }), /你选了「归档」/);
   assert.match(said({ ...base, state: "closed", result: "问题自己好了" }), /不用决定了：问题自己好了/);
   assert.match(said({ ...base, kind: "notice", state: "closed", options: [], result: "已处理" }), /已处理/);
-  const noticeOpen = JSON.stringify(render({ ...base, kind: "notice", options: [] }).body.elements);
+  const noticeEls = render({ ...base, kind: "notice", options: [] }).body.elements as any[];
+  const noticeOpen = JSON.stringify(noticeEls);
   assert.ok(noticeOpen.includes('"tag":"form"'), "a notice can take a line of your own");
   assert.ok(noticeOpen.includes("handling_note_submit_5"), "the submit button carries the card's number");
   assert.ok(noticeOpen.includes('"name":"note"'), "the form's field has a name, so its words come back");
@@ -77,9 +78,13 @@ test("a card shows its options while it's open, and what became of it after", ()
     noticeOpen.includes('"form_action_type":"submit"'),
     "the way a Feishu 2.0 card marks a form's submit button",
   );
-  const askOpen = JSON.stringify(render(base).body.elements);
+  assert.equal(noticeEls[1]?.elements?.[0]?.width, "fill", "the notice input stretches across the card");
+  const askEls = render(base).body.elements as any[];
+  const askOpen = JSON.stringify(askEls);
   assert.ok(askOpen.includes("ask_text_submit_5"), "an ask card can take words too, not only a choice");
   assert.ok(askOpen.includes('"name":"note"'), "the ask form's field has a name, so its words come back");
+  const askForm = askEls.find((el) => el.tag === "form");
+  assert.equal(askForm?.elements?.[0]?.width, "fill", "the ask input stretches across the card");
   assert.ok(
     !said({ ...base, state: "decided", choice: 1 }).includes('"tag":"form"'),
     "a settled ask card has no form left to submit",

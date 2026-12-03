@@ -86,8 +86,9 @@ export function render(card: Card) {
         {
           tag: "input",
           name: "note",
+          width: "fill",
           input_type: "multiline_text",
-          rows: 2,
+          rows: 3,
           auto_resize: true,
           max_length: 1000,
           label: { tag: "plain_text", content: notice ? "处理说明（可不填）" : "选项都不合适，就直接写回答" },

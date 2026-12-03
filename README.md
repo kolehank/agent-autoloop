@@ -237,6 +237,7 @@ Apple M5 Pro、24 GB、Node 24.21.0。写入逐条提交，事务落盘后才应
 
 - [安装说明](INSTALL.md)
 - [规则与交付流水线配置手册](skills/agent-autoloop/SKILL.md)
+- [团队与个人开发流水线实战指南](docs/team-workflow.md)
 - [如何编写插件](docs/plugins.md)
 - [完整通信协议](docs/protocol.md)
 - [安全边界说明](SECURITY.md)
